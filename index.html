@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопрос 🏫</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;
+  overflow:hidden;font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+.card{
+  width:min(90%,460px);padding:48px 28px;background:#fff;
+  border-radius:26px;text-align:center;
+  box-shadow:0 18px 55px #21134a55;
+}
+h1{font-size:clamp(24px,5vw,32px);color:#292642;margin:0 0 38px}
+.buttons{display:flex;justify-content:center;gap:22px;min-height:54px}
+button{
+  border:0;border-radius:13px;padding:14px 34px;
+  font-size:19px;font-weight:700;color:white;cursor:pointer;
+  box-shadow:0 5px 14px #0002;
+}
+#yes{background:#35b96b}
+#no{background:#ff5268;position:fixed;left:calc(50% + 58px);top:calc(50% + 80px)}
+#message{margin-top:28px;font-size:20px;font-weight:700;color:#35a866;min-height:24px}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Ты придёшь завтра в школу? 🏫</h1>
+  <div class="buttons">
+    <button id="yes">Да</button>
+    <button id="no">Нет</button>
+  </div>
+  <div id="message" aria-live="polite"></div>
+</main>
+<script>
+const noButton=document.getElementById('no');
+const yesButton=document.getElementById('yes');
+const message=document.getElementById('message');
+
+function moveNo(){
+  const maxX=Math.max(8,window.innerWidth-noButton.offsetWidth-8);
+  const maxY=Math.max(8,window.innerHeight-noButton.offsetHeight-8);
+  noButton.style.left=(8+Math.random()*(maxX-8))+'px';
+  noButton.style.top=(8+Math.random()*(maxY-8))+'px';
+}
+noButton.addEventListener('mouseenter',moveNo);
+noButton.addEventListener('touchstart',e=>{e.preventDefault();moveNo();},{passive:false});
+yesButton.addEventListener('click',()=>{
+  message.textContent='Урааа! До встречи в школе! 😂❤️';
+});
+window.addEventListener('resize',moveNo);
+</script>
+</body>
+</html>
